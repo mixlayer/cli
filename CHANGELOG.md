@@ -3,7 +3,7 @@
 ## v0.3.2 (2026-12-11)
 
 - Added `mxl login` (device flow with paste/`--with-token` fallback), `mxl logout`, and `mxl billing balance|add-card|add-credit`.
-- `--dry-run` on `ladder`, `escalate`, `council`, `compare`, `ask` and `shield ask` now shows the models the real run will call. It picks them from the live catalog the CLI cached in the last hour (any real run, or `mxl models list --live-prices` with an API key, refreshes it; without a key, `--live-prices` reads the public price feed and leaves the cache alone) and still sends no requests. Before, a dry run without `--rungs` or `--model` always showed the built-in list, so a model in your catalog such as DeepSeek was missing from the preview and then called in the real run. `catalog_source` says which catalog the preview used; with no cache it is `offline_fallback`, as before.
+- `--dry-run` on `ladder`, `escalate`, `council`, `compare`, `ask` and `shield ask` now shows the models the real run will call. It picks them from the live catalog the CLI cached in the last hour (when the cache is empty or older than an hour, any real run, or `mxl models list --live-prices` with an API key, fetches the catalog and saves it; without a key, `--live-prices` reads the public price feed and leaves the cache alone) and still sends no requests. Before, a dry run without `--rungs` or `--model` always showed the built-in list, so a model in your catalog such as DeepSeek was missing from the preview and then called in the real run. `catalog_source` says which catalog the preview used; with no cache it is `offline_fallback`, as before.
 
 ## v0.3.1 (2026-10-19)
 
